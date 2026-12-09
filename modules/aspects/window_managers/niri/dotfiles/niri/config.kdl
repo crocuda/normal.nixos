@@ -114,7 +114,11 @@ layer-rule {
     place-within-backdrop true
 }
 
-// Rules
+//// Window Rules
+//
+// Opacity rules
+//
+// All browser and text editor window when unfocused
 window-rule {
   draw-border-with-background false
   geometry-corner-radius 4.0
@@ -125,10 +129,22 @@ window-rule {
   }
 }
 window-rule {
-  match is-active=false
-  match is-focused=false
-  opacity 0.82
+  match is-focused=true
+  opacity 0.96
 }
+window-rule {
+  match is-focused=false
+  opacity 0.80 //prefered 0.82
+}
+window-rule {
+  match app-id="firefox"
+  match app-id="neovide"
+  match app-id="kitty" title="^nvim"
+  match is-floating=false
+  match is-focused=false
+  opacity 0.84
+}
+// Popup
 window-rule {
   match is-floating=true
   background-effect {
@@ -157,18 +173,24 @@ window-rule {
 }
 window-rule {
   match app-id=r#"neovide"#
+  open-focused false
   // default-column-display "tabbed"
   // open-maximized true
-  // open-focused true
 }
+
 window-rule {
   match app-id=r#"kitty"# title=r#"^nvim ~"# is-focused=true
 }
+
+// Picture in picture
 window-rule {
-  match app-id=r#"firefox"# title=r#"Youtube"# is-floating=true
-  match app-id=r#"firefox"# title=r#"^.*Youtube.*$"# is-floating=true
-  default-column-width { proportion 0.3; }
-  default-window-height { proportion 0.66; }
+  match app-id="firefox$" title="^Picture-in-Picture$"
+  open-floating true
+  default-column-width { fixed 480; }
+  default-window-height { fixed 360; }
+  default-floating-position x=0 y=0 relative-to="top-right"
+  // on-xdg-activate "set-urgent"
 }
+
 
 include optional=true "./submap.kdl"

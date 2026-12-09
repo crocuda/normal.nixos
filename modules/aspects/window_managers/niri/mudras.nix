@@ -43,9 +43,11 @@
       config,
       ...
     }: {
-      home.file = {
+      home.file = let
+        screen = config.normal.wm.niri.screen;
+      in {
         # Keyboard
-        ".config/mudras/config.kdl".source = dotfiles/mudras/config.kdl;
+        ".config/mudras/config.kdl".source = dotfiles/mudras/config.${screen}.kdl;
       };
     };
   };

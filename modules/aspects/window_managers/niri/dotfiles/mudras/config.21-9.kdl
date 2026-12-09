@@ -60,26 +60,26 @@ Super+i {
   }
 }
 // Mirror
-Super+r {
-  @press {
-    - r#"niri msg action "focus-column-left""#
-  }
-}
-Super+t { 
-  @press {
-    - r#"niri msg action "focus-window-down""#; 
-  }
-} 
-Super+s { 
-  @press {
-    - r#"niri msg action "focus-window-up""#; 
-  }
-} 
-Super+g {
-  @press {
-    - r#"niri msg action "focus-column-right""#
-  }
-}
+// Super+r {
+//   @press {
+//     - r#"niri msg action "focus-column-left""#
+//   }
+// }
+// Super+t { 
+//   @press {
+//     - r#"niri msg action "focus-window-down""#; 
+//   }
+// } 
+// Super+s { 
+//   @press {
+//     - r#"niri msg action "focus-window-up""#; 
+//   }
+// } 
+// Super+g {
+//   @press {
+//     - r#"niri msg action "focus-column-right""#
+//   }
+// }
 
 
 ////////////////////////////////
@@ -170,26 +170,26 @@ Super+g {
     }
   }
   // Focus Mirror
-  r {
-    @press {
-      - r#"niri msg action "focus-column-left""#
-    }
-  }
-  t { 
-    @press {
-      - r#"niri msg action "focus-window-or-workspace-down""#; 
-    }
-  } 
-  s { 
-    @press {
-      - r#"niri msg action "focus-window-or-workspace-up""#; 
-    }
-  } 
-  g {
-    @press {
-      - r#"niri msg action "focus-column-right""#
-    }
-  }
+  // r {
+  //   @press {
+  //     - r#"niri msg action "focus-column-left""#
+  //   }
+  // }
+  // t { 
+  //   @press {
+  //     - r#"niri msg action "focus-window-or-workspace-down""#; 
+  //   }
+  // } 
+  // s { 
+  //   @press {
+  //     - r#"niri msg action "focus-window-or-workspace-up""#; 
+  //   }
+  // } 
+  // g {
+  //   @press {
+  //     - r#"niri msg action "focus-column-right""#
+  //   }
+  // }
 
 
   // Resize

@@ -41,11 +41,13 @@ with lib; {
         description = "A scrollable-tiling Wayland compositor";
         bindsTo = ["graphical-session.target"];
         after = [
+          "graphical-session.target"
           "graphical-session-pre.target"
           "ssh-agent.service"
         ];
         wants = [
           "xdg-desktop-autostart.target"
+          "graphical-session.target"
           "graphical-session-pre.target"
         ];
         before = [
@@ -109,10 +111,6 @@ with lib; {
       services.udev.packages = with pkgs; [
         via
       ];
-
-      ## Do not use following option as it maybe tweaks systemd too much for our needs.
-      # programs.niri.enable = true;
-
       ## Restore niri session (desktop placement and window sizes).
       # services.nirinit = {
       # enable = true;
@@ -175,9 +173,12 @@ with lib; {
           ];
           After = [
             "niri.service"
+            "graphical-session.target"
             "graphical-session-pre.target"
           ];
           Wants = [
+            "graphical-session.target"
+            "graphical-session-pre.target"
             "xdg-desktop-autostart.target"
           ];
           Before = [

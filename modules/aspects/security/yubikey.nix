@@ -41,13 +41,14 @@
             ExecStart = "${kill_all_sessions}/bin/kill_all_sessions";
           };
         };
-        services.udev.extraRules = ''
-          ACTION=="remove",\
-          ENV{SUBSYSTEM}=="usb",\
-          ENV{PRODUCT}=="1050/407/543",\
-          RUN+="${umount_cryptstorage}/bin/umount_cryptstorage",\
-          RUN+="${pkgs.systemd}/bin/systemctl start kill_all_sessions",\
-        '';
+
+        # services.udev.extraRules = ''
+        #   ACTION=="remove",\
+        #   ENV{SUBSYSTEM}=="usb",\
+        #   ENV{PRODUCT}=="1050/407/543",\
+        #   RUN+="${umount_cryptstorage}/bin/umount_cryptstorage",\
+        #   RUN+="${pkgs.systemd}/bin/systemctl start kill_all_sessions",\
+        # '';
 
         environment.systemPackages = with pkgs; [
           # Yubikey
