@@ -123,27 +123,25 @@ window-rule {
   draw-border-with-background false
   geometry-corner-radius 4.0
   clip-to-geometry true
-  opacity 0.96
   background-effect {
       blur true
   }
 }
 window-rule {
+  match is-focused=false
+  opacity 0.82 //prefered 0.82
+}
+window-rule {
+  match app-id="firefox" is-focused=false
+  match app-id="neovide" is-focused=false
+  match app-id="kitty" title="^nvim" is-focused=false
+  opacity 0.92
+}
+window-rule {
   match is-focused=true
   opacity 0.96
 }
-window-rule {
-  match is-focused=false
-  opacity 0.80 //prefered 0.82
-}
-window-rule {
-  match app-id="firefox"
-  match app-id="neovide"
-  match app-id="kitty" title="^nvim"
-  match is-floating=false
-  match is-focused=false
-  opacity 0.84
-}
+
 // Popup
 window-rule {
   match is-floating=true
@@ -157,8 +155,10 @@ window-rule {
 window-rule {
   match app-id=r#"^org\.keepassxc\.KeePassXC$"#
   match app-id=r#"^org\.gnome\.World\.Secrets$"#
-  block-out-from "screencast"
+
+  block-out-from "screen-capture"
 }
+
 window-rule {
   match app-id=r#"^com\.obsproject\.Studio$"#
   block-out-from "screencast"
@@ -166,21 +166,6 @@ window-rule {
   open-fullscreen false
 }
 
-
-// Window default sizes per application
-window-rule {
-  match app-id=r#"kitty"#
-}
-window-rule {
-  match app-id=r#"neovide"#
-  open-focused false
-  // default-column-display "tabbed"
-  // open-maximized true
-}
-
-window-rule {
-  match app-id=r#"kitty"# title=r#"^nvim ~"# is-focused=true
-}
 
 // Picture in picture
 window-rule {
